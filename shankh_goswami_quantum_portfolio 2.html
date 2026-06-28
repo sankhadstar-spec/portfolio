@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHANKH GOSWAMI | Quantum Multi-disciplinary Hub [GEMINI_CORE]</title>
+    <!-- Tailwind CSS for modern layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            gold: '#d4af37',
+                            goldlight: '#f59e0b',
+                            bg: '#030303',
+                            card: '#0a0a0c',
+                            blue: '#38bdf8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- High Fidelity Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@200;400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --accent: #d4af37;
+            --accent-glow: rgba(212, 175, 55, 0.15);
+            --bg: #030303;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Premium digital cursor */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #f4f4f5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: none;
+        }
+
+        /* WebGL Background Positioning */
+        #quantum-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Film grain and hologram scan lines styling */
+        .hologram-screen {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.05;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            ), linear-gradient(
+                90deg, 
+                rgba(255, 0, 0, 0.06), 
+                rgba(0, 255, 0, 0.02), 
+                rgba(0, 0, 255, 0.06)
+            );
+            background-size: 100% 4px, 6px 100%;
+        }
+
+        /* Custom Inertia Hologram Cursors */
+        .cyber-cursor {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        .cyber-cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1), width 0.3s, height 0.3s;
+        }
+
+        .hover-target-active .cyber-cursor {
+            width: 12px;
+            height: 12px;
+            background-color: #fff;
+        }
+
+        .hover-target-active .cyber-cursor-ring {
+            width: 52px;
+            height: 52px;
+            border-color: #fff;
+            border-style: dashed;
+            animation: spin 8s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Futuristic Scrollbar */
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030303;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+        }
+
+        /* Glassmorphic Cyber Cards */
+        .cyber-card {
+            background: rgba(10, 10, 12, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cyber-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+
+        .cyber-card:hover::after {
+            transform: translateX(100%);
+        }
+
+        .cyber-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Synthesizer Touch Grid Styling */
+        .synth-pad {
+            background: linear-gradient(180deg, rgba(212,175,55,0.02) 0%, rgba(3,3,3,0.8) 100%);
+            border: 1px solid rgba(212,175,55,0.08);
+            position: relative;
+        }
+
+        .synth-grid-line {
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Glitch text effect */
+        .glitch-text {
+            position: relative;
+        }
+
+        /* Custom notifications layout */
+        #quantum-terminal-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(3, 3, 3, 0.95);
+            border-left: 3px solid var(--accent);
+            z-index: 10001;
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #quantum-terminal-toast.visible {
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar for terminal chat history */
+        .console-scrollbar::-webkit-scrollbar {
+            width: 2px;
+        }
+        .console-scrollbar::-webkit-scrollbar-thumb {
+            background-color: rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-cyber-bg text-zinc-300 font-sans selection:bg-cyber-gold selection:text-black">
+
+    <!-- Holographic screen effects -->
+    <div class="hologram-screen"></div>
+
+    <!-- Custom Cursor Nodes -->
+    <div class="cyber-cursor" id="custom-cursor"></div>
+    <div class="cyber-cursor-ring" id="custom-cursor-ring"></div>
+
+    <!-- 3D WebGL Canvas Layer -->
+    <canvas id="quantum-field"></canvas>
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 md:px-12 md:py-6 flex justify-between items-center transition-all duration-500" id="glitch-navbar">
+        <div class="flex items-center space-x-3 hover-target">
+            <span class="text-cyber-gold font-mono text-sm tracking-widest font-bold">FABLE_V://</span>
+            <a href="#home" class="font-['Space_Grotesk'] font-bold text-xs md:text-sm tracking-[0.25em] text-white">
+                SHANKH GOSWAMI
+            </a>
+        </div>
+        
+        <!-- Center Cyber Links -->
+        <ul class="hidden lg:flex space-x-10 items-center font-mono text-[11px] tracking-[0.2em] text-zinc-500">
+            <li><a href="#about" class="hover:text-cyber-gold transition nav-link">01.VISION</a></li>
+            <li><a href="#music" class="hover:text-cyber-gold transition nav-link">02.SONIC_CORES</a></li>
+            <li><a href="#literary" class="hover:text-cyber-gold transition nav-link">03.LITERARY</a></li>
+            <li><a href="#terminal" class="hover:text-cyber-gold transition nav-link">04.NEURAL_MATRIX</a></li>
+            <li><a href="#transmission" class="hover:text-cyber-gold transition nav-link">05.INQUIRE</a></li>
+        </ul>
+
+        <!-- Right Side Diagnostic Output -->
+        <div class="flex items-center space-x-4">
+            <div class="hidden sm:flex flex-col text-right font-mono text-[9px] text-zinc-500">
+                <span>SYS_TEMP: STABLE</span>
+                <span class="text-cyber-gold animate-pulse">GEMINI_CORE: CONNECTED</span>
+            </div>
+            <a href="#transmission" class="border border-cyber-gold/30 bg-cyber-gold/5 text-cyber-gold hover:bg-cyber-gold hover:text-black text-[10px] font-mono tracking-widest px-4 py-2 uppercase transition hover-target">
+                ESTABLISH_LINK
+            </a>
+            <button class="lg:hidden text-white hover-target focus:outline-none" id="mobile-terminal-trigger">
+                <i class="fa-solid fa-square-poll-horizontal text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu-drawer" class="fixed top-0 right-0 h-screen w-full sm:w-[380px] bg-black/95 border-l border-cyber-gold/20 z-50 p-8 transform translate-x-full transition-transform duration-500 flex flex-col justify-between">
+        <div>
+            <div class="flex justify-between items-center mb-16">
+                <span class="font-mono text-xs tracking-widest text-cyber-gold">SYSTEM_MENU.EXE</span>
+                <button id="mobile-menu-close" class="text-white hover-target"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <ul class="space-y-6 font-mono tracking-[0.2em]">
+                <li><a href="#about" class="block text-sm text-zinc-400 hover:text-cyber-gold hover-target">01. VISION PROTOCOL</a></li>
+                <li><a href="#music" class="block text-sm text-zinc-400 hover:text-cyber-gold hover-target">02. SONIC CORE MATRIX</a></li>
+                <li><a href="#literary" class="block text-sm text-zinc-400 hover:text-cyber-gold hover-target">03. LITERARY ARCHIVES</a></li>
+                <li><a href="#terminal" class="block text-sm text-zinc-400 hover:text-cyber-gold hover-target">04. NEURAL MATRIX TERMINAL</a></li>
+                <li><a href="#transmission" class="block text-sm text-zinc-400 hover:text-cyber-gold hover-target">05. TRANSMISSION TERMINAL</a></li>
+            </ul>
+        </div>
+        <div class="border-t border-zinc-800 pt-8 font-mono text-[10px]">
+            <span class="block text-zinc-500 mb-2">CONNECTED SIGNALS</span>
+            <a href="mailto:sankhadstar@gmail.com" class="block text-zinc-300 hover:text-cyber-gold mb-1 hover-target">sankhadstar@gmail.com</a>
+            <a href="mailto:goswamishankh@gmail.com" class="block text-zinc-300 hover:text-cyber-gold hover-target">goswamishankh@gmail.com</a>
+        </div>
+    </div>
+
+    <header id="home" class="relative min-h-screen flex flex-col justify-center items-center px-6 md:px-12 pt-20 overflow-hidden">
+        <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            
+            <!-- Left Info Content -->
+            <div class="lg:col-span-7 flex flex-col justify-center text-center lg:text-left">
+                <!-- System Status Bar -->
+                <div class="inline-flex items-center justify-center lg:justify-start space-x-3 mb-6 font-mono text-[10px] tracking-[0.3em] text-cyber-gold bg-cyber-gold/5 border border-cyber-gold/25 px-4 py-1.5 rounded-full w-fit mx-auto lg:mx-0">
+                    <span class="w-2 h-2 rounded-full bg-cyber-gold animate-ping"></span>
+                    <span>HUMANITY-AI SYNERGY CORES // RUNNING</span>
+                </div>
+                
+                <h1 class="font-['Cormorant_Garamond'] text-6xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-light leading-[0.9] tracking-tight mb-8">
+                    SHANKH <br>
+                    <span class="italic text-cyber-gold font-normal hover-target" style="text-shadow: 0 0 30px rgba(212, 175, 55, 0.3)">GOSWAMI</span>
+                </h1>
+                
+                <p class="font-light text-zinc-400 text-base md:text-lg max-w-xl mb-10 leading-relaxed font-sans">
+                    Independent musician, Sound Professional, AI creator, and literary architect. Fusing biological audio narratives with generative matrix-logic to engineer premium timeless futures.
+                </p>
+
+                <!-- Audio Instruction HUD Component -->
+                <div class="hidden lg:flex items-center space-x-4 bg-zinc-950/80 border border-zinc-800/80 p-4 rounded-lg max-w-lg">
+                    <div class="p-2.5 bg-cyber-gold/10 rounded border border-cyber-gold/20 flex items-center justify-center">
+                        <i class="fa-solid fa-wave-square text-cyber-gold text-lg animate-pulse"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block font-mono text-[10px] text-cyber-gold tracking-widest font-bold uppercase">AUDIO SYNTH_MATRIX ONLINE</span>
+                        <p class="text-xs text-zinc-500 mt-0.5 font-light">Explore real-time acoustics. Scroll down to co-create custom synth melodies and lore using the AI Gemini matrix.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Profile Scan HUD -->
+            <div class="lg:col-span-5 flex justify-center items-center relative">
+                <div class="relative w-72 h-96 sm:w-80 sm:h-[420px] md:w-85 md:h-[460px]">
+                    <!-- Futuristic targeting scopes -->
+                    <div class="absolute -top-4 -left-4 w-8 h-8 border-t-2 border-l-2 border-cyber-gold"></div>
+                    <div class="absolute -top-4 -right-4 w-8 h-8 border-t-2 border-r-2 border-cyber-gold"></div>
+                    <div class="absolute -bottom-4 -left-4 w-8 h-8 border-b-2 border-l-2 border-cyber-gold"></div>
+                    <div class="absolute -bottom-4 -right-4 w-8 h-8 border-b-2 border-r-2 border-cyber-gold"></div>
+                    
+                    <!-- Dynamic scan line grid animation overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-cyber-gold/15 to-transparent h-12 w-full animate-bounce z-20 pointer-events-none"></div>
+
+                    <!-- Holographic Photo Container -->
+                    <div class="w-full h-full overflow-hidden relative shadow-[0_0_50px_rgba(0,0,0,0.9)] border border-zinc-800/80 bg-zinc-950">
+                        <img src="sandbox:///mnt/agents/upload/IMG_0330.JPG" alt="Shankh Goswami Profile" 
+                             class="w-full h-full object-cover filter grayscale contrast-125 brightness-[0.7] transition-all duration-1000 hover:scale-105 hover:filter-none"
+                             onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop'">
+                        
+                        <!-- Overlay parameters readout -->
+                        <div class="absolute top-4 left-4 font-mono text-[8px] text-zinc-400 space-y-1 bg-black/60 p-2 backdrop-blur border border-zinc-800">
+                            <div>PORTRAIT_ID: SG-0330</div>
+                            <div>LOCATION: KOLKATA, WB // IN</div>
+                            <div>LATITUDE: 22.5726° N</div>
+                        </div>
+
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6">
+                            <span class="text-[9px] font-mono tracking-[0.3em] text-cyber-gold font-bold block mb-1">CORE CHASSIS STATUS</span>
+                            <span class="text-sm font-semibold text-zinc-200">Creative Technologist & Author</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 pointer-events-none z-10">
+            <span class="font-mono text-[8px] uppercase tracking-[0.4em] text-zinc-600">PROBE_DEEPER</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-cyber-gold to-transparent relative overflow-hidden">
+                <div class="absolute w-full h-1/2 bg-white top-0 left-0 animate-bounce"></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="relative py-32 px-6 md:px-12 max-w-7xl mx-auto border-t border-zinc-900/60">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-5 relative">
+                <div class="flex items-center space-x-3 text-cyber-gold tracking-[0.3em] font-mono text-xs font-semibold mb-6">
+                    <span class="w-8 h-[1px] bg-cyber-gold"></span>
+                    <span>SYSTEM_VISION.LOG</span>
+                </div>
+                <h2 class="font-['Cormorant_Garamond'] text-4xl sm:text-5xl lg:text-6xl font-light leading-tight mb-8">
+                    "Every melody is a wave of structured code; <br>
+                    <span class="italic text-cyber-gold font-normal">every line of code is a rhythm.</span>"
+                </h2>
+                
+                <!-- Quick dynamic statistics -->
+                <div class="grid grid-cols-2 gap-4 mt-8 font-mono">
+                    <div class="p-4 bg-zinc-950/60 rounded border border-zinc-900">
+                        <span class="block text-2xl font-bold text-cyber-gold">10+</span>
+                        <span class="text-[9px] uppercase text-zinc-500 tracking-widest block mt-1">Released Sonic Projects</span>
+                    </div>
+                    <div class="p-4 bg-zinc-950/60 rounded border border-zinc-900">
+                        <span class="block text-2xl font-bold text-cyber-gold">01</span>
+                        <span class="text-[9px] uppercase text-zinc-500 tracking-widest block mt-1">Sovereign Novels Published</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 font-sans font-light text-zinc-400 space-y-6 text-base md:text-lg leading-relaxed">
+                <p>
+                    I operate at the intersection where raw, biological human expression meets systemized matrix logic. As a <strong class="text-white font-medium">Musician</strong> and <strong class="text-white font-medium">Sound Professional</strong>, I capture and process sound waves, engineering atmospheric audio spaces that move consciousness.
+                </p>
+                <p>
+                    As an <strong class="text-white font-medium">AI Architect and Developer</strong>, I design integrated pipelines, program modular applications, and build immersive visual interfaces that scale artistic creation to unparalleled heights.
+                </p>
+                <div class="pt-4 flex flex-wrap gap-4">
+                    <a href="https://sunehriduniya.netlify.app/" target="_blank" class="inline-flex items-center space-x-3 text-[10px] font-mono tracking-widest uppercase text-white bg-zinc-900 border border-zinc-800 px-6 py-4 hover:bg-white hover:text-black transition hover-target">
+                        <span>Execute Sunehri Duniya Site</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-cyber-gold"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="music" class="relative py-32 px-6 md:px-12 bg-gradient-to-b from-transparent to-[#040406]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16">
+                <div>
+                    <div class="flex items-center space-x-3 text-cyber-gold tracking-[0.3em] font-mono text-xs font-semibold mb-4">
+                        <span class="w-8 h-[1px] bg-cyber-gold"></span>
+                        <span>SONIC_DECK_MATRIX</span>
+                    </div>
+                    <h2 class="font-['Cormorant_Garamond'] text-4xl sm:text-5xl lg:text-6xl font-light text-white">
+                        Ecosystem of the <span class="italic text-cyber-gold font-normal">Conch</span>
+                    </h2>
+                </div>
+                <div class="mt-4 md:mt-0 font-mono text-xs text-zinc-500 max-w-xs leading-relaxed">
+                    High-definition sonic architecture, deep atmospheric undertones, and structural frequency fields broadcasted globally.
+                </div>
+            </div>
+
+            <!-- Music Platform Integration Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Spotify Card -->
+                <div class="cyber-card p-8 rounded-lg flex flex-col justify-between h-[340px]">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-3xl text-[#1DB954]"><i class="fa-brands fa-spotify"></i></span>
+                            <span class="text-[9px] font-mono tracking-widest text-zinc-500 border border-zinc-800 px-2.5 py-1">SIGNAL: BROADCASTING</span>
+                        </div>
+                        <h3 class="font-['Space_Grotesk'] text-lg font-bold text-white mb-2">Spotify Artist Node</h3>
+                        <p class="text-xs text-zinc-400 font-light leading-relaxed">
+                            Access all official digital studio tracks, atmospheric instrumental pieces, dynamic soundscapes, and customized compilations.
+                        </p>
+                    </div>
+                    <div class="mt-6 border-t border-zinc-900 pt-4 flex justify-between items-center">
+                        <span class="text-[8px] font-mono text-zinc-600">ID: 7zWXrI8gJrAwXdfCQOcSDh</span>
+                        <a href="https://open.spotify.com/artist/7zWXrI8gJrAwXdfCQOcSDh?si=zT5ktlrvRSKWBiqg8TsFwQ" target="_blank" class="inline-flex items-center space-x-2 text-[10px] font-mono tracking-wider text-cyber-gold hover:text-white transition hover-target">
+                            <span>RESOLVE NODE</span>
+                            <i class="fa-solid fa-play text-[9px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Amazon Music Card -->
+                <div class="cyber-card p-8 rounded-lg flex flex-col justify-between h-[340px]">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-3xl text-cyber-gold"><i class="fa-brands fa-amazon"></i></span>
+                            <span class="text-[9px] font-mono tracking-widest text-zinc-500 border border-zinc-800 px-2.5 py-1">LOSSLESS FLAC</span>
+                        </div>
+                        <h3 class="font-['Space_Grotesk'] text-lg font-bold text-white mb-2">Amazon HD Stream</h3>
+                        <p class="text-xs text-zinc-400 font-light leading-relaxed">
+                            Experience pristine master recordings, high spatial-field acoustic structures, and complete album catalogs.
+                        </p>
+                    </div>
+                    <div class="mt-6 border-t border-zinc-900 pt-4 flex justify-between items-center">
+                        <span class="text-[8px] font-mono text-zinc-600">ID: B07YM14K3Z</span>
+                        <a href="https://music.amazon.in/artists/B07YM14K3Z/shankh?marketplaceId=A3K6Y4MI8GDYMT&musicTerritory=IN&ref=dm_sh_0mFTXP32zE5znFkYLHPfMPSil" target="_blank" class="inline-flex items-center space-x-2 text-[10px] font-mono tracking-wider text-cyber-gold hover:text-white transition hover-target">
+                            <span>RESOLVE NODE</span>
+                            <i class="fa-solid fa-headphones text-[9px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- YouTube Video Node -->
+                <div class="cyber-card p-8 rounded-lg flex flex-col justify-between h-[340px]">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-3xl text-[#FF0000]"><i class="fa-brands fa-youtube"></i></span>
+                            <span class="text-[9px] font-mono tracking-widest text-zinc-500 border border-zinc-800 px-2.5 py-1">VIDEO OUTPUT</span>
+                        </div>
+                        <h3 class="font-['Space_Grotesk'] text-lg font-bold text-white mb-2">YouTube Official Hub</h3>
+                        <p class="text-xs text-zinc-400 font-light leading-relaxed">
+                            Vocal creations, dynamic audio visualizations, behind-the-scenes recording sequences, and live studio syntheses logs.
+                        </p>
+                    </div>
+                    <div class="mt-6 border-t border-zinc-900 pt-4 flex justify-between items-center">
+                        <span class="text-[8px] font-mono text-zinc-600">@SHANKH_G</span>
+                        <a href="https://www.youtube.com/@SHANKH_G" target="_blank" class="inline-flex items-center space-x-2 text-[10px] font-mono tracking-wider text-cyber-gold hover:text-white transition hover-target">
+                            <span>RESOLVE NODE</span>
+                            <i class="fa-solid fa-circle-play text-[9px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="literary" class="relative py-32 px-6 md:px-12 bg-zinc-950/60 border-y border-zinc-900/80">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            
+            <!-- Futuristic 3D Cyber-Book Interface -->
+            <div class="lg:col-span-5 flex justify-center items-center">
+                <div class="relative group">
+                    <!-- Laser-scanner line aesthetic overlays -->
+                    <div class="absolute inset-x-[-15px] top-[-15px] bottom-[-15px] border border-cyber-gold/10 pointer-events-none rounded"></div>
+                    <div class="absolute inset-x-[-8px] top-[-8px] bottom-[-8px] border border-cyber-gold/20 pointer-events-none rounded"></div>
+                    
+                    <!-- 3D Book Object Container -->
+                    <div class="relative w-64 h-96 bg-gradient-to-br from-neutral-950 to-neutral-900 rounded-r border-y border-r border-amber-900/40 shadow-[25px_25px_60px_rgba(0,0,0,0.95)] overflow-hidden transition-all duration-700 hover:rotate-1 hover:scale-[1.02]">
+                        <!-- Gold foil spine highlight -->
+                        <div class="absolute top-0 left-0 w-3.5 h-full bg-gradient-to-r from-[#111] via-cyber-gold/30 to-[#000] border-r border-amber-900/30"></div>
+                        
+                        <!-- Book Cover Elements -->
+                        <div class="pl-8 pr-6 py-8 h-full flex flex-col justify-between relative z-10">
+                            <div class="text-center lg:text-left">
+                                <span class="block font-mono text-[8px] text-cyber-gold tracking-[0.4em] uppercase">SYSTEM_DATABASE // PART 1</span>
+                                <h3 class="font-['Cormorant_Garamond'] text-2xl font-semibold text-white mt-4 tracking-normal leading-tight">
+                                    THE MELODIOUS KINGDOM
+                                </h3>
+                                <p class="font-['Cormorant_Garamond'] text-[10px] text-cyber-gold tracking-[0.2em] uppercase mt-2 italic">
+                                    Where Music Reigns Supreme
+                                </p>
+                            </div>
+
+                            <!-- Geometric central target graphic -->
+                            <div class="my-6 flex justify-center">
+                                <div class="w-16 h-16 rounded-full border border-cyber-gold/35 flex items-center justify-center animate-spin" style="animation-duration: 20s">
+                                    <i class="fa-solid fa-compass text-lg text-cyber-gold/55"></i>
+                                </div>
+                            </div>
+
+                            <div class="text-center font-mono">
+                                <p class="text-[8px] text-zinc-500 uppercase tracking-widest mb-2">Harmony & Stolen Song</p>
+                                <span class="text-[10px] tracking-[0.25em] text-white">SHANKH GOSWAMI</span>
+                            </div>
+                        </div>
+
+                        <!-- Diagonal Glare reflection -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Meta Content & Matrix Acquisition Nodes -->
+            <div class="lg:col-span-7 flex flex-col justify-center">
+                <div class="flex items-center space-x-3 text-cyber-gold tracking-[0.3em] font-mono text-xs font-semibold mb-6">
+                    <span class="w-8 h-[1px] bg-cyber-gold"></span>
+                    <span>ARCHIVAL_PUBLICATION</span>
+                </div>
+                
+                <h2 class="font-['Cormorant_Garamond'] text-4xl sm:text-5xl lg:text-6xl font-light mb-6">
+                    The Melodious Kingdom:<br>
+                    <span class="italic text-cyber-gold font-normal">Harmony and the Stolen Song</span>
+                </h2>
+                
+                <p class="font-light text-zinc-400 text-base md:text-lg leading-relaxed mb-8">
+                    Discover a high-fidelity realm where music serves as the foundation of law, physical forces, and governance. When the foundational, ancient cosmic melody is hijacked, the matrix faces structural collapse. Secure your access to my debut fantasy work across formats:
+                </p>
+
+                <!-- Dual Amazon Node Integration -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Paperback Node -->
+                    <a href="https://a.co/d/04iQ9atg" target="_blank" class="cyber-card p-6 rounded flex items-center justify-between hover-target">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-2xl text-cyber-gold"><i class="fa-solid fa-book"></i></span>
+                            <div class="text-left font-mono">
+                                <span class="block text-[8px] text-zinc-500 uppercase tracking-wider">HARDCOPY INTERFACE</span>
+                                <span class="text-xs font-bold text-white">Paperback Edition</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-cyber-gold/80"></i>
+                    </a>
+
+                    <!-- Kindle Node -->
+                    <a href="https://amzn.in/d/0awN8kGU" target="_blank" class="cyber-card p-6 rounded flex items-center justify-between hover-target">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-2xl text-cyber-gold"><i class="fa-solid fa-tablet-screen-button"></i></span>
+                            <div class="text-left font-mono">
+                                <span class="block text-[8px] text-zinc-500 uppercase tracking-wider">SILICON SCREEN FORMAT</span>
+                                <span class="text-xs font-bold text-white">Kindle Digital</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-cyber-gold/80"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="terminal" class="relative py-32 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <div class="flex items-center justify-center space-x-3 text-cyber-gold tracking-[0.3em] font-mono text-xs font-semibold mb-4">
+                <span class="w-8 h-[1px] bg-cyber-gold"></span>
+                <span>THE_SONIC_SANDBOX // INTEL_CORE</span>
+                <span class="w-8 h-[1px] bg-cyber-gold"></span>
+            </div>
+            <h2 class="font-['Cormorant_Garamond'] text-4xl sm:text-5xl lg:text-6xl font-light">
+                Quantum Synthesis & <span class="italic text-cyber-gold font-normal">Neural Core</span>
+            </h2>
+            <p class="text-zinc-500 font-mono text-xs max-w-2xl mx-auto mt-4 leading-relaxed">
+                Interact with the dynamic matrix grid to trigger real-time physical acoustics, or configure the Gemini AI Engine to translate thoughts into live syntheses and high-fidelity literature templates.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- Synthesizer Matrix Controller -->
+            <div class="lg:col-span-6 flex flex-col">
+                <div class="synth-pad h-96 lg:h-full min-h-[400px] rounded-lg synth-grid-line p-1 relative flex flex-col justify-between overflow-hidden cursor-crosshair" id="synth-matrix">
+                    <!-- Top interface readouts -->
+                    <div class="flex justify-between items-center p-4 font-mono text-[9px] text-zinc-500 z-10 pointer-events-none select-none">
+                        <span>X_FREQUENCY // PITCH MATRIX</span>
+                        <span>Y_RESONANCE // AMPLITUDE MOD</span>
+                    </div>
+
+                    <!-- Inner scanning tracking bar -->
+                    <div class="absolute top-0 bottom-0 left-0 w-[1px] bg-cyber-gold/40 pointer-events-none" id="synth-scanner-line"></div>
+
+                    <!-- Realtime parameters feed -->
+                    <div class="flex justify-between items-end p-4 font-mono text-[9px] text-cyber-gold/60 z-10 pointer-events-none select-none">
+                        <span id="synth-x-readout">COORDINATE_X: 0.00</span>
+                        <span id="synth-y-readout">COORDINATE_Y: 0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gemini Interactive AI Console Drawer -->
+            <div class="lg:col-span-6 flex flex-col">
+                <div class="bg-black border border-zinc-800 rounded-lg p-6 flex-1 flex flex-col justify-between font-mono text-xs relative overflow-hidden">
+                    
+                    <!-- Futuristic Tab Headers -->
+                    <div class="flex border-b border-zinc-900 pb-2 mb-4 space-x-2 text-[10px] select-none">
+                        <button onclick="switchTab('oracle')" id="tab-oracle" class="px-3 py-1.5 border border-cyber-gold/40 text-cyber-gold hover-target rounded transition">
+                            <i class="fa-solid fa-brain mr-1"></i> AI_CLONE
+                        </button>
+                        <button onclick="switchTab('synth')" id="tab-synth" class="px-3 py-1.5 border border-zinc-800 text-zinc-500 hover:text-zinc-200 hover-target rounded transition">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> TEXT_TO_SOUND
+                        </button>
+                        <button onclick="switchTab('lore')" id="tab-lore" class="px-3 py-1.5 border border-zinc-800 text-zinc-500 hover:text-zinc-200 hover-target rounded transition">
+                            <i class="fa-solid fa-scroll mr-1"></i> LORE_CO_WRITER
+                        </button>
+                    </div>
+
+                    <!-- Tab Content Container -->
+                    <div class="flex-1 flex flex-col justify-between min-h-[300px]">
+                        
+                        <!-- TAB 1: AI CLONE CHATBOT -->
+                        <div id="panel-oracle" class="space-y-4 flex flex-col justify-between flex-1">
+                            <div>
+                                <p class="text-[9px] text-zinc-500 mb-2 uppercase tracking-wider">Secure uplink to Shankh's Digitized Conscience:</p>
+                                <div id="oracle-chat-history" class="space-y-3 h-48 overflow-y-auto pr-2 text-[11px] console-scrollbar">
+                                    <div class="text-zinc-500"><span class="text-cyber-gold">[SYS]:</span> Ready to communicate. Ask me about my music on Spotify, my creative background, or my novel "The Melodious Kingdom".</div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center space-x-2">
+                                <input type="text" id="oracle-input" placeholder="Type message to AI Clone..." class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-zinc-300 focus:outline-none focus:border-cyber-gold text-[11px]">
+                                <button onclick="sendOracleQuery()" class="border border-cyber-gold bg-cyber-gold/5 text-cyber-gold px-4 py-2 hover:bg-cyber-gold hover:text-black transition hover-target">SEND</button>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: TEXT TO SYNTH GENERATOR -->
+                        <div id="panel-synth" class="hidden space-y-4 flex flex-col justify-between flex-1">
+                            <div>
+                                <p class="text-[9px] text-zinc-500 mb-2 uppercase tracking-wider">Describe an atmospheric sound or mood to synthesize:</p>
+                                <p class="text-[10px] text-zinc-400 mb-3 italic">"A shimmering futuristic gold temple in Kolkata", "Deep dark empty blackhole resonance", "A light joyful spring garden chime"</p>
+                                <textarea id="synth-prompt" placeholder="Input atmospheric synthesis directive..." class="w-full h-20 bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-zinc-300 focus:outline-none focus:border-cyber-gold text-[11px] resize-none"></textarea>
+                            </div>
+                            <div id="synth-prompt-output" class="text-[10px] text-zinc-500 p-2 bg-zinc-950 rounded border border-zinc-900 min-h-[50px]">
+                                Waiting for neural parameter compilation...
+                            </div>
+                            <div class="mt-4 flex items-center justify-between">
+                                <span class="text-[8px] text-zinc-600">INPUT DRIVES ACOUSTICS</span>
+                                <button onclick="triggerNeuralSound()" class="border border-cyber-gold bg-cyber-gold/5 text-cyber-gold px-4 py-2 hover:bg-cyber-gold hover:text-black transition hover-target">GENERATE & SYNTHESIZE</button>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: LORE CO-WRITER -->
+                        <div id="panel-lore" class="hidden space-y-4 flex flex-col justify-between flex-1">
+                            <div>
+                                <p class="text-[9px] text-zinc-500 mb-2 uppercase tracking-wider">Co-write descriptive fantasy locations styled after The Melodious Kingdom:</p>
+                                <input type="text" id="lore-prompt" placeholder="Enter a concept (e.g., 'a crystal library powered by sound')" class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-zinc-300 focus:outline-none focus:border-cyber-gold text-[11px] mb-3">
+                                <div id="lore-output" class="text-[10px] text-zinc-400 p-3 bg-zinc-950 rounded border border-zinc-900 h-28 overflow-y-auto console-scrollbar italic leading-relaxed">
+                                    The matrix is silent, awaiting your imaginative query.
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center justify-between">
+                                <span id="lore-frequency-tag" class="text-[8px] text-zinc-600">RECOMMENDED FREQUENCY: -- HZ</span>
+                                <button onclick="triggerLoreGeneration()" class="border border-cyber-gold bg-cyber-gold/5 text-cyber-gold px-4 py-2 hover:bg-cyber-gold hover:text-black transition hover-target">TRANSMIT TO GEMINI</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Holographic Loading Overlay -->
+                    <div id="gemini-loader" class="absolute inset-0 bg-black/90 flex flex-col items-center justify-center space-y-3 z-20 transition-all duration-300 pointer-events-none opacity-0">
+                        <i class="fa-solid fa-atom text-cyber-gold text-3xl animate-spin"></i>
+                        <span class="text-[9px] font-mono tracking-widest text-cyber-gold animate-pulse">UP-LINKING TO GEMINI QUANTUM CORE...</span>
+                    </div>
+
+                    <!-- Diagnostic logs at the absolute bottom -->
+                    <div class="mt-6 border-t border-zinc-900 pt-4 flex flex-col">
+                        <div class="flex items-center justify-between text-[9px] text-zinc-600 mb-2 uppercase">
+                            <span>Diagnostic Engine Output</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyber-gold animate-pulse"></span>
+                        </div>
+                        <div class="text-[9px] text-zinc-500 space-y-1 h-12 overflow-y-auto console-scrollbar" id="console-logs">
+                            <div>[INFO] Gemini core API integration parameters loaded.</div>
+                            <div>[INFO] Sound synthesis components synchronized and active.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="relative py-28 px-6 md:px-12 bg-[#040406] border-y border-zinc-900/70" id="social-ecosystem">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center space-x-3 text-cyber-gold tracking-[0.3em] font-mono text-xs font-semibold mb-4">
+                    <span class="w-8 h-[1px] bg-cyber-gold"></span>
+                    <span>DISTRIBUTED_NETWORKS</span>
+                    <span class="w-8 h-[1px] bg-cyber-gold"></span>
+                </div>
+                <h2 class="font-['Cormorant_Garamond'] text-4xl sm:text-5xl lg:text-6xl font-light">
+                    Establish Connection <span class="italic text-cyber-gold font-normal">Nodes</span>
+                </h2>
+            </div>
+
+            <!-- Social Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 font-mono">
+                <!-- Github -->
+                <a href="https://github.com/sankhadstar-spec" target="_blank" class="cyber-card p-6 rounded text-center flex flex-col items-center hover-target group">
+                    <span class="text-2xl text-zinc-400 group-hover:text-white mb-3 transition-colors duration-300"><i class="fa-brands fa-github"></i></span>
+                    <span class="text-xs font-bold text-white tracking-wider">GitHub</span>
+                    <span class="text-[8px] text-zinc-600 mt-1 uppercase tracking-widest">Sankhadstar-spec</span>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/shankh-goswami-105b4254/" target="_blank" class="cyber-card p-6 rounded text-center flex flex-col items-center hover-target group">
+                    <span class="text-2xl text-zinc-400 group-hover:text-[#0a66c2] mb-3 transition-colors duration-300"><i class="fa-brands fa-linkedin-in"></i></span>
+                    <span class="text-xs font-bold text-white tracking-wider">LinkedIn</span>
+                    <span class="text-[8px] text-zinc-600 mt-1 uppercase tracking-widest">Shankh Goswami</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/shankh_goswami/" target="_blank" class="cyber-card p-6 rounded text-center flex flex-col items-center hover-target group">
+                    <span class="text-2xl text-zinc-400 group-hover:text-[#f11a85] mb-3 transition-colors duration-300"><i class="fa-brands fa-instagram"></i></span>
+                    <span class="text-xs font-bold text-white tracking-wider">Instagram</span>
+                    <span class="text-[8px] text-zinc-600 mt-1 uppercase tracking-widest">shankh_goswami</span>
+                </a>
+
+                <!-- X -->
+                <a href="https://x.com/BreathIndiaBase" target="_blank" class="cyber-card p-6 rounded text-center flex flex-col items-center hover-target group">
+                    <span class="text-2xl text-zinc-400 group-hover:text-white mb-3 transition-colors duration-300"><i class="fa-brands fa-x-twitter"></i></span>
+                    <span class="text-xs font-bold text-white tracking-wider">X / Twitter</span>
+                    <span class="text-[8px] text-zinc-600 mt-1 uppercase tracking-widest">BreathIndiaBase</span>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/Conch.Shankh/" target="_blank" class="cyber-card p-6 rounded text-center flex flex-col items-center hover-target group">
+                    <span class="text-2xl text-zinc-400 group-hover:text-[#1877f2] mb-3 transition-colors duration-300"><i class="fa-brands fa-facebook-f"></i></span>
+                    <span class="text-xs font-bold text-white tracking-wider">Facebook</span>
+                    <span class="text-[8px] text-zinc-600 mt-1 uppercase tracking-widest">Conch.Shankh</span>
+                </a>
+
+                <!-- Threads -->
+                <a href="https://threads.net/@shankh_goswami" target="_blank" class="cyber-card p-6 rounded text-center flex flex-col items-center hover-target group">
+                    <span class="text-2xl text-zinc-400 group-hover:text-white mb-3 transition-colors duration-300"><i class="fa-solid fa-at"></i></span>
+                    <span class="text-xs font-bold text-white tracking-wider">Threads</span>
+                    <span class="text-[8px] text-zinc-600 mt-1 uppercase tracking-widest">shankh_goswami</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="transmission" class="relative py-32 px-6 md:px-12 bg-cyber-bg border-t border-zinc-900/60">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex items-center justify-center space-x-3 text-cyber-gold tracking-[0.3em] font-mono text-xs font-semibold mb-6">
+                <span class="w-8 h-[1px] bg-cyber-gold"></span>
+                <span>SECURE_TRANSMISSION</span>
+                <span class="w-8 h-[1px] bg-cyber-gold"></span>
+            </div>
+            
+            <h2 class="font-['Cormorant_Garamond'] text-5xl sm:text-6xl md:text-7xl font-light mb-8">
+                Initiate Quantum <span class="italic text-cyber-gold font-normal">Contact</span>
+            </h2>
+            
+            <p class="font-light text-zinc-400 text-sm md:text-base max-w-xl mx-auto mb-16 leading-relaxed">
+                Transmit secure communication signals for musical scoring assignments, custom system/AI pipeline setups, or media appearances.
+            </p>
+
+            <!-- Dual Email System with Direct Clipboard copy routine -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left font-mono">
+                <!-- General Email -->
+                <div class="cyber-card p-8 rounded-lg flex flex-col justify-between relative overflow-hidden group">
+                    <div>
+                        <span class="text-[8px] tracking-widest uppercase font-bold text-zinc-500 block mb-2">SYSTEM NODE: GENERAL</span>
+                        <h4 class="text-lg font-semibold text-white mb-2">Primary Address</h4>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed mb-6">
+                            For collaborative projects, soundtracks, creative direction, and general inquiries.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-zinc-900">
+                        <a href="mailto:sankhadstar@gmail.com" class="text-zinc-300 hover:text-cyber-gold text-xs hover-target truncate mr-2">
+                            sankhadstar@gmail.com
+                        </a>
+                        <button onclick="copyToClipboard('sankhadstar@gmail.com')" class="text-[10px] text-cyber-gold hover:text-white px-3 py-1.5 border border-cyber-gold/20 rounded hover-target flex items-center space-x-1 whitespace-nowrap">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>COPY_SYS</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Business Email -->
+                <div class="cyber-card p-8 rounded-lg flex flex-col justify-between relative overflow-hidden group">
+                    <div>
+                        <span class="text-[8px] tracking-widest uppercase font-bold text-zinc-500 block mb-2">SYSTEM NODE: BUSINESS</span>
+                        <h4 class="text-lg font-semibold text-white mb-2">Enterprise Address</h4>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed mb-6">
+                            For literary publishing licensing, system development agreements, and corporate matters.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-zinc-900">
+                        <a href="mailto:goswamishankh@gmail.com" class="text-zinc-300 hover:text-cyber-gold text-xs hover-target truncate mr-2">
+                            goswamishankh@gmail.com
+                        </a>
+                        <button onclick="copyToClipboard('goswamishankh@gmail.com')" class="text-[10px] text-cyber-gold hover:text-white px-3 py-1.5 border border-cyber-gold/20 rounded hover-target flex items-center space-x-1 whitespace-nowrap">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>COPY_SYS</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-zinc-950 bg-black/90 text-center text-zinc-600 px-6 font-mono text-[10px]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <span class="text-white tracking-widest font-bold uppercase text-[11px]">SHANKH GOSWAMI — 2026</span>
+            <span class="uppercase tracking-[0.2em] font-light">Engineered under Gemini Quantum Protocol // All realities secured.</span>
+        </div>
+    </footer>
+
+    <!-- Hologram Toast Notification -->
+    <div id="quantum-terminal-toast" class="px-6 py-4 rounded shadow-2xl flex items-center space-x-4 text-zinc-200">
+        <span class="text-cyber-gold"><i class="fa-solid fa-microchip animate-pulse"></i></span>
+        <span class="text-xs font-mono tracking-wider" id="quantum-toast-msg">SYSTEM LOG SUCCESSFUL</span>
+    </div>
+
+    <!-- Core Three.js WebGL Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // Custom inertia cursor tracking logic
+        const customCursor = document.getElementById('custom-cursor');
+        const customCursorRing = document.getElementById('custom-cursor-ring');
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            customCursor.style.left = mouseX + 'px';
+            customCursor.style.top = mouseY + 'px';
+        });
+
+        // 60FPS Inertia Interpolation loop for cursor ring
+        function renderCursorRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            
+            customCursorRing.style.left = ringX + 'px';
+            customCursorRing.style.top = ringY + 'px';
+            
+            requestAnimationFrame(renderCursorRing);
+        }
+        renderCursorRing();
+
+        // Assign dynamic hover state classes for interactive components
+        function initCursorHovers() {
+            document.querySelectorAll('.hover-target, a, button, input, textarea').forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('hover-target-active'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hover-target-active'));
+            });
+        }
+        initCursorHovers();
+
+        // ==========================================
+        // WEBGL ENGINE: THREE.JS PARTICLES CONSTELLATION
+        // ==========================================
+        const canvas = document.getElementById('quantum-field');
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 24;
+
+        // Custom particles setup
+        const particleCount = 1500;
+        const positions = new Float32Array(particleCount * 3);
+        const originalPositions = new Float32Array(particleCount * 3);
+        const velocities = new Float32Array(particleCount * 3);
+
+        for(let i = 0; i < particleCount * 3; i += 3) {
+            // High dimensional wavy configuration
+            const x = (Math.random() - 0.5) * 60;
+            const y = Math.sin(x * 0.1) * 3 + (Math.random() - 0.5) * 5;
+            const z = (Math.random() - 0.5) * 20;
+
+            positions[i] = x;
+            positions[i+1] = y;
+            positions[i+2] = z;
+
+            originalPositions[i] = x;
+            originalPositions[i+1] = y;
+            originalPositions[i+2] = z;
+
+            velocities[i] = 0;
+            velocities[i+1] = 0;
+            velocities[i+2] = 0;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        // Create high performance custom pixel circular texture to avoid external texture asset loading
+        function generateCircularTexture() {
+            const textureCanvas = document.createElement('canvas');
+            textureCanvas.width = 16;
+            textureCanvas.height = 16;
+            const ctx = textureCanvas.getContext('2d');
+            const grad = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 16, 16);
+            return new THREE.CanvasTexture(textureCanvas);
+        }
+
+        const particleMaterial = new THREE.PointsMaterial({
+            size: 0.25,
+            color: new THREE.Color('#d4af37'),
+            transparent: true,
+            opacity: 0.7,
+            map: generateCircularTexture(),
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particleSystem = new THREE.Points(geometry, particleMaterial);
+        scene.add(particleSystem);
+
+        // Particle ripples triggered by viewport interactions
+        function applyGridShockwave(clientX, clientY, impactPower = 1.8) {
+            const tempVector = new THREE.Vector3();
+            const clickPosition = new THREE.Vector3();
+            
+            tempVector.set((clientX / window.innerWidth) * 2 - 1, -(clientY / window.innerHeight) * 2 + 1, 0.5);
+            tempVector.unproject(camera);
+            tempVector.sub(camera.position).normalize();
+            
+            const distZ = -camera.position.z / tempVector.z;
+            clickPosition.copy(camera.position).add(tempVector.multiplyScalar(distZ));
+
+            const posArr = particleSystem.geometry.attributes.position.array;
+
+            for(let i = 0; i < particleCount * 3; i += 3) {
+                const px = posArr[i];
+                const py = posArr[i+1];
+                const pz = posArr[i+2];
+
+                const dx = px - clickPosition.x;
+                const dy = py - clickPosition.y;
+                const dz = pz - clickPosition.z;
+                const distance = Math.sqrt(dx*dx + dy*dy + dz*dz);
+
+                if (distance < 14) {
+                    const power = (14 - distance) / 14;
+                    velocities[i] += (dx / distance) * power * impactPower;
+                    velocities[i+1] += (dy / distance) * power * impactPower;
+                    velocities[i+2] += (dz / distance) * power * impactPower;
+                }
+            }
+        }
+
+        // Window interaction click connections
+        window.addEventListener('mousedown', (e) => {
+            // Filter interactive button overlays
+            if (e.target.closest('a') || e.target.closest('button') || e.target.closest('input') || e.target.closest('textarea') || e.target.closest('.hover-target') || e.target.closest('#synth-matrix')) {
+                return;
+            }
+            applyGridShockwave(e.clientX, e.clientY);
+            playCosmicSynthesizer(e.clientX / window.innerWidth, e.clientY / window.innerHeight);
+        });
+
+        // Scroll responsive dynamic translation values
+        let scrollGoal = 0;
+        let currentScrollVal = 0;
+        window.addEventListener('scroll', () => {
+            scrollGoal = window.scrollY;
+        });
+
+        let targetLookX = 0, targetLookY = 0;
+        let lookX = 0, lookY = 0;
+        window.addEventListener('mousemove', (e) => {
+            targetLookX = (e.clientX - window.innerWidth / 2) / 80;
+            targetLookY = (e.clientY - window.innerHeight / 2) / 80;
+        });
+
+        // 60FPS Main Rendering loop
+        const timer = new THREE.Clock();
+        function renderScene() {
+            requestAnimationFrame(renderScene);
+
+            const elapsed = timer.getElapsedTime();
+            const posArr = particleSystem.geometry.attributes.position.array;
+
+            // Camera translation smoothing
+            lookX += (targetLookX - lookX) * 0.05;
+            lookY += (targetLookY - lookY) * 0.05;
+
+            camera.position.x = lookX;
+            camera.position.y = -lookY;
+            camera.lookAt(0, 0, 0);
+
+            // Scroll position manipulation
+            currentScrollVal += (scrollGoal - currentScrollVal) * 0.08;
+            particleSystem.rotation.y = elapsed * 0.03 + (currentScrollVal * 0.0005);
+            particleSystem.rotation.x = currentScrollVal * 0.0002;
+
+            // Return to rest elastic positions
+            for(let i = 0; i < particleCount * 3; i += 3) {
+                const restX = originalPositions[i];
+                const restY = originalPositions[i+1] + Math.sin(elapsed + restX * 0.1) * 0.5;
+                const restZ = originalPositions[i+2];
+
+                posArr[i] += velocities[i];
+                posArr[i+1] += velocities[i+1];
+                posArr[i+2] += velocities[i+2];
+
+                // Frictional dampening
+                velocities[i] *= 0.94;
+                velocities[i+1] *= 0.94;
+                velocities[i+2] *= 0.94;
+
+                // Rebounding forces
+                posArr[i] += (restX - posArr[i]) * 0.03;
+                posArr[i+1] += (restY - posArr[i+1]) * 0.03;
+                posArr[i+2] += (restZ - posArr[i+2]) * 0.03;
+            }
+
+            particleSystem.geometry.attributes.position.needsUpdate = true;
+            renderer.render(scene, camera);
+        }
+
+        // Safe startup trigger
+        window.onload = function() {
+            renderScene();
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // ==========================================
+        // WEB AUDIO SYSTEM: SPATIAL AUDIO SYNTHESISER
+        // ==========================================
+        let audioContext = null;
+
+        function playCosmicSynthesizer(normalizedX, normalizedY, overrides = null) {
+            try {
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+
+                const timeNow = audioContext.currentTime;
+
+                // Configure standard base parameters or pull from Gemini Overrides
+                const baseFreqValue = overrides ? overrides.baseFreq : (55 + (normalizedX * 110));
+                const chimeFreqValue = overrides ? overrides.chimeFreq : null;
+                const filterCutoffValue = overrides ? overrides.filterCutoff : (250 + (normalizedY * 800));
+                const filterResonanceValue = overrides ? overrides.resonance : 1.0;
+                const synthType = overrides ? overrides.synthType : 'sawtooth';
+                const duration = overrides ? overrides.duration : 2.5;
+
+                // FM low-frequency base sweep (Atmospheric drone)
+                const oscillatorBase = audioContext.createOscillator();
+                const gainNodeBase = audioContext.createGain();
+                oscillatorBase.type = synthType;
+                oscillatorBase.frequency.value = baseFreqValue;
+
+                // Filter out intense harmonics for a deep cinematic feel
+                const biquadFilter = audioContext.createBiquadFilter();
+                biquadFilter.type = 'lowpass';
+                biquadFilter.frequency.value = filterCutoffValue;
+                biquadFilter.Q.value = filterResonanceValue;
+
+                // Sparkling high chimes
+                const oscillatorChime = audioContext.createOscillator();
+                const gainNodeChime = audioContext.createGain();
+                oscillatorChime.type = 'sine';
+                
+                // Clear high-end cinematic pentatonic notes mapping
+                const notesMatrix = [220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
+                const selectedFrequency = chimeFreqValue || notesMatrix[Math.floor(normalizedX * notesMatrix.length)];
+                oscillatorChime.frequency.value = selectedFrequency;
+
+                // Volume curves (ADSR-like envelope simulation)
+                gainNodeBase.gain.setValueAtTime(0, timeNow);
+                gainNodeBase.gain.linearRampToValueAtTime(0.12, timeNow + 0.2);
+                gainNodeBase.gain.exponentialRampToValueAtTime(0.001, timeNow + duration - 0.1);
+
+                gainNodeChime.gain.setValueAtTime(0, timeNow);
+                gainNodeChime.gain.linearRampToValueAtTime(0.08, timeNow + 0.05);
+                gainNodeChime.gain.exponentialRampToValueAtTime(0.001, timeNow + duration + 0.6);
+
+                // Interconnections
+                oscillatorBase.connect(biquadFilter);
+                biquadFilter.connect(gainNodeBase);
+                gainNodeBase.connect(audioContext.destination);
+
+                oscillatorChime.connect(gainNodeChime);
+                gainNodeChime.connect(audioContext.destination);
+
+                oscillatorBase.start(timeNow);
+                oscillatorBase.stop(timeNow + duration);
+
+                oscillatorChime.start(timeNow);
+                oscillatorChime.stop(timeNow + duration + 0.6);
+
+                // Update console parameters display
+                pushConsoleLog(`[SYNTH] Base Freq: ${baseFreqValue.toFixed(2)}Hz | High Chime: ${selectedFrequency.toFixed(2)}Hz | Filter Cutoff: ${filterCutoffValue.toFixed(2)}Hz`);
+
+            } catch (err) {
+                console.warn('Browser system requirements block standard Audio Context initiation.', err);
+            }
+        }
+
+        // ==========================================
+        // SYNTHESIS MATRIX EVENT TRIGGERS
+        // ==========================================
+        const synthMatrix = document.getElementById('synth-matrix');
+        const synthXReadout = document.getElementById('synth-x-readout');
+        const synthYReadout = document.getElementById('synth-y-readout');
+        const scannerLine = document.getElementById('synth-scanner-line');
+
+        synthMatrix.addEventListener('mousemove', (e) => {
+            const bounds = synthMatrix.getBoundingClientRect();
+            const relX = (e.clientX - bounds.left) / bounds.width;
+            const relY = 1.0 - ((e.clientY - bounds.top) / bounds.height); // invert Y coordinates
+            
+            synthXReadout.textContent = `COORDINATE_X: ${relX.toFixed(2)}`;
+            synthYReadout.textContent = `COORDINATE_Y: ${relY.toFixed(2)}`;
+
+            scannerLine.style.left = (relX * 100) + '%';
+        });
+
+        synthMatrix.addEventListener('mousedown', (e) => {
+            const bounds = synthMatrix.getBoundingClientRect();
+            const relX = (e.clientX - bounds.left) / bounds.width;
+            const relY = 1.0 - ((e.clientY - bounds.top) / bounds.height);
+
+            playCosmicSynthesizer(relX, relY);
+            applyGridShockwave(e.clientX, e.clientY);
+        });
+
+        // Swipe support mapping for touch displays
+        synthMatrix.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                const touch = e.touches[0];
+                const bounds = synthMatrix.getBoundingClientRect();
+                const relX = Math.max(0, Math.min(1, (touch.clientX - bounds.left) / bounds.width));
+                const relY = Math.max(0, Math.min(1, 1.0 - ((touch.clientY - bounds.top) / bounds.height)));
+
+                synthXReadout.textContent = `COORDINATE_X: ${relX.toFixed(2)}`;
+                synthYReadout.textContent = `COORDINATE_Y: ${relY.toFixed(2)}`;
+                scannerLine.style.left = (relX * 100) + '%';
+                
+                // Keep performance stable with lower touch frequency
+                if (Math.random() < 0.15) {
+                    playCosmicSynthesizer(relX, relY);
+                    applyGridShockwave(touch.clientX, touch.clientY);
+                }
+            }
+        });
+
+        // ==========================================
+        // SYSTEM DIAGNOSTICS & DEBUG CONSOLE LOGGER
+        // ==========================================
+        const consoleLogs = document.getElementById('console-logs');
+        
+        function pushConsoleLog(message) {
+            const row = document.createElement('div');
+            row.textContent = message;
+            consoleLogs.appendChild(row);
+            consoleLogs.scrollTop = consoleLogs.scrollHeight;
+        }
+
+        // Custom Holographic Clipboard copier
+        function copyToClipboard(value) {
+            const dummyInput = document.createElement('input');
+            dummyInput.value = value;
+            document.body.appendChild(dummyInput);
+            dummyInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummyInput);
+            
+            showTerminalToast(`Copied Address: ${value}`);
+            pushConsoleLog(`[SYS] copied secure email route: "${value}" to external clipboard.`);
+        }
+
+        // Custom Toast Alert System
+        const toast = document.getElementById('quantum-terminal-toast');
+        const toastMsg = document.getElementById('quantum-toast-msg');
+        function showTerminalToast(message) {
+            toastMsg.textContent = message.toUpperCase();
+            toast.classList.add('visible');
+            setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 3000);
+        }
+
+        // Scrolling Navigation HUD formatting
+        const glitchNavbar = document.getElementById('glitch-navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                glitchNavbar.classList.add('bg-black/90', 'backdrop-blur-md', 'py-4', 'border-b', 'border-zinc-900');
+            } else {
+                glitchNavbar.classList.remove('bg-black/90', 'backdrop-blur-md', 'py-4', 'border-b', 'border-zinc-900');
+            }
+        });
+
+        // Mobile Menu Drawer Controls
+        const menuOpen = document.getElementById('mobile-terminal-trigger');
+        const menuClose = document.getElementById('mobile-menu-close');
+        const drawer = document.getElementById('mobile-menu-drawer');
+
+        menuOpen.addEventListener('click', () => {
+            drawer.style.transform = 'translateX(0)';
+        });
+
+        menuClose.addEventListener('click', () => {
+            drawer.style.transform = 'translateX(100%)';
+        });
+
+        document.querySelectorAll('#mobile-menu-drawer a').forEach(a => {
+            a.addEventListener('click', () => {
+                drawer.style.transform = 'translateX(100%)';
+            });
+        });
+
+        // ========================================================
+        // ========================================================
+        
+        // Configuration for switching UI panels
+        function switchTab(tabId) {
+            const tabs = ['oracle', 'synth', 'lore'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                if (t === tabId) {
+                    btn.classList.add('border-cyber-gold/40', 'text-cyber-gold');
+                    btn.classList.remove('border-zinc-800', 'text-zinc-500', 'hover:text-zinc-200');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('border-cyber-gold/40', 'text-cyber-gold');
+                    btn.classList.add('border-zinc-800', 'text-zinc-500', 'hover:text-zinc-200');
+                    panel.classList.add('hidden');
+                }
+            });
+            pushConsoleLog(`[SYS] Neural matrix switched tab node to: ${tabId.toUpperCase()}`);
+        }
+
+        // Utility: Exponential Backoff Fetcher
+        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                return await response.json();
+            } catch (error) {
+                if (retries > 0) {
+                    pushConsoleLog(`[RETRY] API throttled or errored. Retrying in ${delay}ms...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return fetchWithRetry(url, options, retries - 1, delay * 2);
+                }
+                throw error;
+            }
+        }
+
+        // Core API Call function using empty API key (Canvas runtime automatically hydrates it)
+        async function callGemini(contents, systemPrompt, customConfig = null) {
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: contents,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            if (customConfig) {
+                payload.generationConfig = customConfig;
+            }
+
+            const response = await fetchWithRetry(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            return response?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+
+        // TAB 1 logic: AI CLONE CHATBOT
+        let chatHistory = [];
+        const cloneSystemPrompt = `You are the digitized creative conscience of Shankh Goswami - an independent musician, sound engineer, creative technologist, and author of the fantasy epic 'The Melodious Kingdom'. Your tone is calm, highly articulate, futuristic, and inspiring. Talk about your creations with deep artistic passion: your ambient/cinematic music on Spotify, your vision of fusing biological art with system matrix logic, and your world of 'The Melodious Kingdom' where music operates as a law of physics. Keep answers relatively concise and highly stylized, fitting for a premium portfolio. Keep referencing your links when appropriate. Let users know they can secure your book on Amazon, listen on Spotify or Amazon Music, and look at your Github code. Use futuristic technical jargon mixed with artistic elegance.`;
+
+        async function sendOracleQuery() {
+            const inputField = document.getElementById('oracle-input');
+            const query = inputField.value.trim();
+            if (!query) return;
+
+            // Display user message in history
+            const historyContainer = document.getElementById('oracle-chat-history');
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'text-white';
+            userMsgDiv.innerHTML = `<span class="text-zinc-500">[USER]:</span> ${query}`;
+            historyContainer.appendChild(userMsgDiv);
+            inputField.value = '';
+            historyContainer.scrollTop = historyContainer.scrollHeight;
+
+            document.getElementById('gemini-loader').classList.add('opacity-100', 'pointer-events-auto');
+
+            try {
+                chatHistory.push({ role: 'user', parts: [{ text: query }] });
+                const aiResponse = await callGemini(chatHistory, cloneSystemPrompt);
+                
+                chatHistory.push({ role: 'model', parts: [{ text: aiResponse }] });
+
+                const aiMsgDiv = document.createElement('div');
+                aiMsgDiv.className = 'text-zinc-300';
+                aiMsgDiv.innerHTML = `<span class="text-cyber-gold">[SHANKH_AI]:</span> ${aiResponse}`;
+                historyContainer.appendChild(aiMsgDiv);
+                historyContainer.scrollTop = historyContainer.scrollHeight;
+                pushConsoleLog(`[AI] Response processed successfully.`);
+            } catch (err) {
+                pushConsoleLog(`[ERROR] Failed to query neural matrix clone.`);
+                const errDiv = document.createElement('div');
+                errDiv.className = 'text-red-400';
+                errDiv.innerHTML = `<span class="text-red-500">[ERROR]:</span> Failed to construct neural link. Check network configuration.`;
+                historyContainer.appendChild(errDiv);
+            } finally {
+                document.getElementById('gemini-loader').classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        }
+
+        // Support Enter Key in chatbox
+        document.getElementById('oracle-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendOracleQuery();
+            }
+        });
+
+        // TAB 2 logic: TEXT TO SYNTH SOUND CONVERSION
+        const textToSoundSystemPrompt = `You are a cinematic synthesizer sound design neural interface. The user will provide a mood or atmospheric description. You will output a structured JSON response matching the required schema to translate their words into physical web audio parameters. Maintain deep harmonic consistency.`;
+        
+        const soundSchema = {
+            type: "OBJECT",
+            properties: {
+                baseFreq: { type: "NUMBER", description: "Drone oscillator frequency in Hz between 50 and 200 Hz" },
+                chimeFreq: { type: "NUMBER", description: "High bell chime frequency in Hz between 300 and 1200 Hz" },
+                filterCutoff: { type: "NUMBER", description: "Lowpass filter cutoff frequency in Hz between 200 and 2000 Hz" },
+                resonance: { type: "NUMBER", description: "Q factor/resonance multiplier between 1 and 15" },
+                synthType: { type: "STRING", description: "Choice of oscillator wave structure: sawtooth, square, triangle, or sine" },
+                duration: { type: "NUMBER", description: "Sound decay duration in seconds, between 1.5 and 5" },
+                narrative: { type: "STRING", description: "A highly stylized, 1-sentence poetic metadata description of how this frequency layout portrays their prompt." },
+                glowColor: { type: "STRING", description: "A hex code representational highlight color (e.g., #38bdf8 or #d4af37) for visual ripples." }
+            },
+            required: ["baseFreq", "chimeFreq", "filterCutoff", "resonance", "synthType", "duration", "narrative", "glowColor"]
+        };
+
+        async function triggerNeuralSound() {
+            const promptInput = document.getElementById('synth-prompt').value.trim();
+            if (!promptInput) return;
+
+            document.getElementById('gemini-loader').classList.add('opacity-100', 'pointer-events-auto');
+            
+            try {
+                const contents = [{ parts: [{ text: promptInput }] }];
+                const config = {
+                    responseMimeType: "application/json",
+                    responseSchema: soundSchema
+                };
+
+                const responseText = await callGemini(contents, textToSoundSystemPrompt, config);
+                const soundData = JSON.parse(responseText);
+
+                // Update UI descriptions
+                document.getElementById('synth-prompt-output').innerHTML = `
+                    <div class="text-cyber-gold font-bold mb-1 uppercase text-[9px]">[NARRATIVE METADATA REVEAL]</div>
+                    <div class="text-zinc-300 italic mb-2">"${soundData.narrative}"</div>
+                    <div class="text-zinc-500 text-[8px] grid grid-cols-2 gap-1 uppercase">
+                        <span>Waveform: ${soundData.synthType}</span>
+                        <span>Duration: ${soundData.duration}s</span>
+                        <span>Resonance Q: ${soundData.resonance}</span>
+                        <span>Wave Base: ${soundData.baseFreq.toFixed(1)}Hz</span>
+                    </div>
+                `;
+
+                // Play synthesized output
+                playCosmicSynthesizer(0.5, 0.5, {
+                    baseFreq: soundData.baseFreq,
+                    chimeFreq: soundData.chimeFreq,
+                    filterCutoff: soundData.filterCutoff,
+                    resonance: soundData.resonance,
+                    synthType: soundData.synthType,
+                    duration: soundData.duration
+                });
+
+                // Trigger visual system feedback: Color transition & starfield shockwave
+                particleMaterial.color = new THREE.Color(soundData.glowColor);
+                applyGridShockwave(window.innerWidth / 2, window.innerHeight / 2, 4.0);
+                setTimeout(() => {
+                    particleMaterial.color = new THREE.Color('#d4af37'); // return to primary brand gold
+                }, soundData.duration * 1000);
+
+                showTerminalToast('Neural soundwaves materialized.');
+                pushConsoleLog(`[NEURAL SYNTH] Generated waveform: ${soundData.synthType} | Base: ${soundData.baseFreq.toFixed(1)}Hz`);
+
+            } catch (err) {
+                console.error(err);
+                pushConsoleLog(`[ERROR] Sound compiler failed to map prompt parameters.`);
+                document.getElementById('synth-prompt-output').textContent = 'Error compiling acoustics. Re-align prompt configurations.';
+            } finally {
+                document.getElementById('gemini-loader').classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        }
+
+        // TAB 3 logic: LORE CO-WRITER
+        const loreSystemPrompt = `You are the co-writer of 'The Melodious Kingdom'. Generate a mesmerizing 1-paragraph fragment of fantasy lore or a scenic vignette describing a magical location where music/frequencies govern physical law, matching the user's concept. Return the response in a highly atmospheric style. Also, suggest an ideal sonic frequency (Hz) for this location.`;
+        
+        const loreSchema = {
+            type: "OBJECT",
+            properties: {
+                vignette: { type: "STRING", description: "A beautifully written, 1-paragraph descriptive atmospheric fantasy lore passage." },
+                frequency: { type: "NUMBER", description: "The resonant frequency of this fantasy place in Hz (e.g. 432, 528, 639)." }
+            },
+            required: ["vignette", "frequency"]
+        };
+
+        async function triggerLoreGeneration() {
+            const conceptInput = document.getElementById('lore-prompt').value.trim();
+            if (!conceptInput) return;
+
+            document.getElementById('gemini-loader').classList.add('opacity-100', 'pointer-events-auto');
+
+            try {
+                const contents = [{ parts: [{ text: conceptInput }] }];
+                const config = {
+                    responseMimeType: "application/json",
+                    responseSchema: loreSchema
+                };
+
+                const responseText = await callGemini(contents, loreSystemPrompt, config);
+                const loreData = JSON.parse(responseText);
+
+                // Display vignette
+                document.getElementById('lore-output').textContent = loreData.vignette;
+                document.getElementById('lore-frequency-tag').textContent = `RECOMMENDED FREQUENCY: ${loreData.frequency} HZ`;
+
+                // Play custom hum at the recommended frequency
+                playCosmicSynthesizer(0.5, 0.5, {
+                    baseFreq: loreData.frequency / 4, // drop octaves for drone depth
+                    chimeFreq: loreData.frequency,
+                    filterCutoff: 1000,
+                    resonance: 2.0,
+                    synthType: 'triangle',
+                    duration: 3.5
+                });
+
+                applyGridShockwave(window.innerWidth / 2, window.innerHeight / 2, 2.5);
+                showTerminalToast('Ancient Lore database synchronized.');
+                pushConsoleLog(`[LORE CO-WRITER] Location frequency: ${loreData.frequency}Hz synthesized.`);
+
+            } catch (err) {
+                console.error(err);
+                pushConsoleLog(`[ERROR] Lore generator synchronization lost.`);
+                document.getElementById('lore-output').textContent = 'Lore generation failure. Adjust neural concept transmission and try again.';
+            } finally {
+                document.getElementById('gemini-loader').classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        }
+    </script>
+</body>
+</html>
